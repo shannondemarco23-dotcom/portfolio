@@ -1,0 +1,16 @@
+# Working files that should not be published
+.DS_Store
+CLAUDE_CODE_HANDOFF.md
+index.before-*.html
+portfolio-artifact.html
+refresh.html
+media/*.before-*.mp4
+media/shan-title.mp4
+media/refresh-explainer.mp4
+media/refresh-poster.jpg
+images/catherine-sorensen.jpeg
+images/kelly-xu.jpeg
+images/claude-projects-screenshot.png
+images/state-of-ci-webinar.png
+index.before-*.html
+motion.before-*.css

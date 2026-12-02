@@ -192,6 +192,15 @@
     pick(+(box.dataset.active || 0));
   });
 
+  /* ---------- Look underneath: open and close ---------- */
+  $$('.under').forEach(function (u) {
+    var btn = u.querySelector('.under-btn');
+    btn.addEventListener('click', function () {
+      var on = u.classList.toggle('open');
+      btn.setAttribute('aria-expanded', on);
+    });
+  });
+
   /* ---------- Ticker: duplicate the track for a seamless loop ---------- */
   $$('.ticker-track').forEach(function (t) { t.innerHTML += t.innerHTML; });
 
