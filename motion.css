@@ -451,3 +451,13 @@
 .web-vid.web-text { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 26px; color: var(--cream); }
 .web-vid.web-text b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.9; }
 .web-vid.web-text span { font-size: 0.82rem; line-height: 1.4; opacity: 0.8; max-width: 26ch; }
+
+/* Round 9: phone-width nav */
+@media (max-width: 600px) {
+  .nav-inner { gap: 14px; padding: 14px 16px; }
+  .nav-brand { font-size: 1.15rem; white-space: nowrap; flex: 0 0 auto; }
+  .nav-links { gap: 12px; flex: 0 1 auto; min-width: 0; }
+  .nav-links a { font-size: 0.8rem; white-space: nowrap; }
+  .nav-links a[href="#recommendations"] { display: none; }
+}
+@media (max-width: 380px) { .nav-brand { font-size: 1.02rem; } .nav-links { gap: 10px; } }
