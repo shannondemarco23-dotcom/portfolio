@@ -331,8 +331,69 @@
   /* Metric strip refresh */
   .metrics .metric-number { font-family: 'Instrument Serif', Georgia, serif; }
 </style>
+<!-- GATE-START -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  html.locked body > *:not(#gate) { display: none !important; }
+  html.locked { overflow: hidden; }
+  #gate { display: none; }
+  html.locked #gate { display: flex; position: fixed; inset: 0; z-index: 9999; background: #D4DCE8; align-items: center; justify-content: center; padding: 24px; }
+  #gate form { width: 100%; max-width: 420px; background: #F5F0E4; border: 1px solid #AEBAC8; padding: 40px 36px 36px; }
+  #gate .g-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #7A8C52; }
+  #gate h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.4rem; line-height: 1.05; color: #1F2435; margin: 10px 0 12px; }
+  #gate p { font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; line-height: 1.5; color: #1F2435; margin: 0 0 22px; }
+  #gate label { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; color: #1F2435; margin-bottom: 8px; }
+  #gate input { width: 100%; box-sizing: border-box; font: 400 1rem 'Space Grotesk', sans-serif; padding: 13px 14px; border: 1px solid #1F2435; background: #fff; color: #1F2435; border-radius: 0; }
+  #gate input:focus { outline: 2px solid #7A8C52; outline-offset: 2px; }
+  #gate button { margin-top: 16px; width: 100%; font: 600 0.95rem 'Space Grotesk', sans-serif; padding: 14px 18px; border: 0; border-radius: 999px; background: #7A8C52; color: #F5F0E4; cursor: pointer; }
+  #gate button:hover { background: #1F2A1E; }
+  #gate .g-err { min-height: 1.3em; margin: 12px 0 0; font-size: 0.88rem; color: #9a3b2a; }
+</style>
+<script>
+(function () {
+  var host = location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return;
+  var ok = false;
+  try { ok = localStorage.getItem('sdm-gate') === '1'; } catch (e) {}
+  if (!ok) document.documentElement.classList.add('locked');
+})();
+</script>
+<!-- GATE-END -->
 </head>
 <body>
+<!-- GATE-START -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form id="gate-form" autocomplete="off">
+    <span class="g-eyebrow">Private portfolio</span>
+    <h1 id="gate-title">Shannon De Marco</h1>
+    <p>This portfolio is shared by invitation. Enter the password you were sent to view it.</p>
+    <label for="gate-pw">Password</label>
+    <input id="gate-pw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">View portfolio</button>
+    <p class="g-err" id="gate-err" role="alert"></p>
+  </form>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('gate-form'); if (!form) return;
+  var KEY = 'f60e866cbbe959c4e61daf6adc2719f51f99949c7c314472b12dd31c6216889f';
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('gate-pw').value.trim(), err = document.getElementById('gate-err');
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
+      if (hex(d) === KEY) {
+        try { localStorage.setItem('sdm-gate', '1'); } catch (x) {}
+        document.documentElement.classList.remove('locked');
+        window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize'));
+      } else { err.textContent = 'That password did not match. Check it and try again.'; }
+    });
+  });
+  if (document.documentElement.classList.contains('locked')) { var i = document.getElementById('gate-pw'); if (i) i.focus(); }
+})();
+</script>
+<!-- GATE-END -->
+
 
 <nav class="nav">
   <div class="nav-inner">
