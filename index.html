@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shannon De Marco | Senior Product Marketing</title>
+<meta name="description" content="Shannon De Marco. Senior product marketing at Crayon, the competitive intelligence platform. Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  /* Local overrides + additions */
+  .hero-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .hero-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .hero-underline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+    max-width: 640px;
+  }
+  .hero-paragraph {
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 28px;
+    max-width: 640px;
+  }
+  .hero-pov {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.45;
+    color: var(--dark);
+    padding: 16px 0 16px 20px;
+    border-left: 2px solid var(--accent);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+
+  /* Metric badges section */
+  .badges-section {
+    padding: 72px 0 96px;
+    background: var(--bg);
+  }
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 40px;
+  }
+  @media (max-width: 1000px) { .badges-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .badges-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .badges-grid { grid-template-columns: 1fr; } }
+  .metric-badge {
+    background: var(--cream);
+    padding: 24px 22px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    min-height: 160px;
+  }
+  .metric-badge .badge-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .metric-badge .badge-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .metric-badge .badge-desc {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-top: auto;
+  }
+  .metric-badge.dark {
+    background: var(--dark);
+    border-color: var(--dark);
+  }
+  .metric-badge.dark .badge-tag { color: var(--cream); opacity: 0.85; }
+  .metric-badge.dark .badge-number { color: var(--dark-text); }
+  .metric-badge.dark .badge-desc { color: var(--dark-text); opacity: 0.85; }
+
+  /* Initiative cards (replacing disciplines) */
+  .initiatives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  @media (max-width: 760px) { .initiatives-grid { grid-template-columns: 1fr; } }
+
+  .initiative-card {
+    background: var(--cream);
+    padding: 40px 32px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+  }
+  .initiative-card .i-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .initiative-card h3 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(1.65rem, 2.4vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .initiative-card .i-body {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .initiative-card .i-proof {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--dark);
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .initiative-card.featured {
+    background: var(--dark);
+    color: var(--dark-text);
+    border-color: var(--dark);
+    grid-column: span 2;
+  }
+  @media (max-width: 760px) { .initiative-card.featured { grid-column: span 1; } }
+  .initiative-card.featured .i-eyebrow { color: var(--cream); opacity: 0.85; }
+  .initiative-card.featured h3 { color: var(--dark-text); }
+  .initiative-card.featured .i-body { color: var(--dark-text); opacity: 0.88; }
+  .initiative-card.featured .i-proof { color: var(--cream); border-top-color: rgba(245,240,228,0.2); }
+
+  /* Recommendations band */
+  .recs-section { background: var(--dark); color: var(--dark-text); padding: 96px 0; }
+  .recs-section .section-head h2 { color: var(--dark-text); }
+  .recs-section .serif-eyebrow { color: var(--cream); opacity: 0.8; }
+  .recs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 56px;
+  }
+  @media (max-width: 960px) { .recs-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .rec-card { display: flex; flex-direction: column; padding: 0; }
+  .rec-card .rec-quote {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--dark-text);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .rec-card .rec-attr {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--cream);
+    opacity: 0.85;
+    margin-top: auto;
+  }
+  .rec-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .rec-attr-text { flex: 1; }
+  .rec-card .rec-attr strong { font-weight: 600; opacity: 1; display: block; margin-bottom: 4px; }
+
+  /* Initiative card hero image */
+  .initiative-card-image {
+    width: calc(100% + 64px);
+    margin: -40px -32px 28px;
+    max-height: 280px;
+    object-fit: cover;
+    display: block;
+    background: var(--bg);
+  }
+
+  /* About chapters */
+  .about-chapters .chapter {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+  }
+  .about-chapters .chapter:first-of-type { border-top: 0; padding-top: 8px; }
+  .about-chapters .chapter-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .about-chapters .chapter-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .about-chapters .chapter-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .chapter-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+  @media (max-width: 680px) { .chapter-stats { grid-template-columns: 1fr; } }
+  .chapter-stat {
+    padding: 18px 20px;
+    background: rgba(122, 140, 82, 0.08);
+    border-left: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-stat .cs-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.85rem;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .chapter-stat .cs-desc {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  /* Badge cluster headers */
+  .badge-cluster { margin-top: 40px; }
+  .badge-cluster:first-of-type { margin-top: 32px; }
+  .cluster-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .cluster-header h3 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .cluster-header .cluster-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .cluster-header .cluster-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .cluster-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .cluster-grid { grid-template-columns: 1fr; } }
+  .about-through-line {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--dark);
+    margin-top: 32px;
+    padding: 20px 0 20px 20px;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* Metric strip refresh */
+  .metrics .metric-number { font-family: 'Instrument Serif', Georgia, serif; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shannon De Marco</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<!-- HERO -->
+<section class="section hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Senior Product Marketing</span>
+        <h1 class="hero-headline">I ship launches, and the system underneath them.</h1>
+        <p class="hero-underline">I run marketing at Crayon. My programs source <span class="mark">57.5% of new logo revenue</span> and win <span class="mark second">91% of those deals</span> head-to-head against the competition.</p>
+        <p class="hero-paragraph">Eight years leading enablement and GTM programs through hypergrowth. Four at Crayon, the competitive intelligence platform, where I&rsquo;ve built the AI-native marketing stack the GTM org runs on, alongside launches, lead generation, customer marketing, and internal enablement.</p>
+        <blockquote class="hero-pov">I&rsquo;m sharpest when the product is complex, the buyer is skeptical, and the message has to actually change behavior.</blockquote>
+        <a href="#work" class="btn btn-primary">See the work <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="hero-photo-wrap">
+        <span class="hero-frame" aria-hidden="true"></span>
+        <svg class="hero-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealPath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle class="seal-disc" cx="100" cy="100" r="98"/>
+          <g class="seal-spin"><text><textPath href="#sealPath" textLength="458" lengthAdjust="spacing">SHANNON DE MARCO &#183; SENIOR PRODUCT MARKETING &#183;</textPath></text></g>
+          <path class="seal-star" d="M100 76 C102 93 107 98 124 100 C107 102 102 107 100 124 C98 107 93 102 76 100 C93 98 98 93 100 76Z"/>
+        </svg>
+        <div class="hero-photo">
+          <img src="images/portrait.png" alt="Shannon De Marco, Senior Product Marketing at Crayon">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<section class="metrics">
+  <div class="container">
+    <div class="metrics-grid" data-stagger="140">
+      <div class="metric-item" data-reveal>
+        <div class="metric-number">$<span data-count="2.57" data-decimals="2">2.57</span>M</div>
+        <div class="metric-viz" aria-hidden="true">
+          <div class="split-bar"><i style="--w:57.5%"></i></div>
+          <div class="viz-legend"><b>Marketing 57.5%</b><span>Outbound</span></div>
+        </div>
+        <div class="metric-label">New ARR from marketing-sourced customers over the past two years. 65 new logos, 57.5% of new logo revenue in both 2025 and 2026.</div>
+      </div>
+      <div class="metric-item" data-reveal>
+        <div class="metric-number"><span data-count="91">91</span>%</div>
+        <div class="metric-viz" aria-hidden="true">
+          <div class="dot-grid" data-dots="65" data-on="59" data-step="16" style="--cols:13"></div>
+        </div>
+        <div class="metric-label">Of marketing-sourced ARR won head-to-head against named competitors. 59 competitive wins out of 65 deals.</div>
+      </div>
+      <div class="metric-item" data-reveal>
+        <div class="metric-number"><span data-count="21">21</span>%</div>
+        <div class="metric-viz" aria-hidden="true">
+          <div class="race">
+            <div class="race-row win"><span>Marketing</span><span class="track"><i style="--w:79%"></i></span><span>87d</span></div>
+            <div class="race-row"><span>Outbound</span><span class="track"><i style="--w:100%"></i></span><span>110d</span></div>
+          </div>
+        </div>
+        <div class="metric-label">Faster sales cycle on marketing-sourced deals (87 days) vs. outbound (110 days).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRIC BADGES -->
+<section class="badges-section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-l">Proof, at a glance</h2>
+    </div>
+
+    <div class="bento" data-stagger="90">
+
+      <div class="b-tile dark s5" data-reveal>
+        <span class="b-tag">Marketing-sourced revenue by company size</span>
+        <div class="b-num"><span data-count="49.6" data-decimals="1">49.6</span>%</div>
+        <div class="seg" aria-hidden="true"><i class="hi" style="--w:7.6%"></i><i class="hi" style="--w:9%"></i><i class="hi" style="--w:33%"></i><i style="--w:13.2%"></i><i style="--w:25.5%"></i><i style="--w:11.7%"></i></div>
+        <div class="seg-key"><div class="hi"><b>1,000+ employees</b>49.6% of revenue, $1.28M, 28 deals</div><div><b>Under 1,000 employees</b>50.4% of revenue, $1.30M, 37 deals</div></div>
+        <div class="b-desc">Half of the revenue marketing sources comes from companies with more than 1,000 employees.</div>
+      </div>
+
+      <div class="b-tile s4" data-reveal>
+        <span class="b-tag">Content that became customers</span>
+        <div class="b-num"><span data-count="147">147</span>+</div>
+        <div class="board" aria-hidden="true">
+          <div class="board-row"><span>Battlecard Blueprint Templates</span><span class="track"><i style="--w:100%"></i></span><b>39</b></div>
+          <div class="board-row"><span>State of CI 2025 report</span><span class="track"><i style="--w:100%"></i></span><b>39</b></div>
+          <div class="board-row"><span>Agentic AI Fireside Chat</span><span class="track"><i style="--w:72%"></i></span><b>28</b></div>
+          <div class="board-row"><span>Crayon Academy</span><span class="track"><i style="--w:49%"></i></span><b>19</b></div>
+          <div class="board-row"><span>State of CI 2026 report</span><span class="track"><i style="--w:28%"></i></span><b>11</b></div>
+          <div class="board-row"><span>Persona Battlecard Pack</span><span class="track"><i style="--w:28%"></i></span><b>11</b></div>
+        </div>
+        <div class="b-desc">New customers who came in through six assets I built, 2025 to 2026.</div>
+      </div>
+
+      <div class="b-tile s3" data-reveal>
+        <span class="b-tag">Email program</span>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" cx="40" cy="40" r="34" style="--off:1.7"/></svg>
+          <div class="ring-num"><span data-count="99.2" data-decimals="1">99.2</span>%</div>
+        </div>
+        <div class="b-desc">Delivery rate on 3.5M marketing emails in 2026, with a 0.17% unsubscribe rate.</div>
+      </div>
+
+      <div class="b-tile s3" data-reveal>
+        <span class="b-tag">Pipeline density</span>
+        <div class="b-num"><span data-count="2.5" data-decimals="1">2.5</span>x</div>
+        <div class="duel" aria-hidden="true">
+          <div class="duel-row win"><span class="track"><i style="--w:100%"></i></span><b>$11,267</b></div>
+          <div class="duel-row"><span class="track"><i style="--w:39.6%"></i></span><b>$4,466</b></div>
+        </div>
+        <div class="b-desc">Average ARR per open marketing-sourced opportunity vs. outbound.</div>
+      </div>
+
+      <div class="b-tile dark s3" data-reveal>
+        <span class="b-tag">Launch system</span>
+        <div class="b-num"><span data-count="200">200</span> <em>&rarr;</em> 1</div>
+        <div class="b-desc">Collapsed a 200-task launch playbook into a single Feature Enablement Deck.</div>
+      </div>
+
+      <div class="b-tile olive s3" data-reveal>
+        <span class="b-tag">Weekly cadence</span>
+        <div class="b-num">~<span data-count="13" data-dur="900">13</span></div>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="b-desc">Things shipped per week, across five initiatives at once.</div>
+      </div>
+
+      <div class="b-tile s3" data-reveal>
+        <span class="b-tag">Content reach</span>
+        <div class="b-num"><span data-count="1.7" data-decimals="1">1.7</span>M</div>
+        <div class="b-desc">Views of Crayon marketing content across 2025 and 2026, turning into 6,970 leads.</div>
+      </div>
+
+      </div>
+  </div>
+</section>
+
+<!-- MAJOR INITIATIVES -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-l">Selected work</h2>
+    </div>
+
+    <div class="initiatives-grid">
+
+      <div class="initiative-card featured" data-reveal>
+        <div class="featured-split">
+        <div class="f-text">
+        <span class="i-eyebrow">Internal Enablement</span>
+        <h3>Rebuilt how Crayon enables Sales and CS at launch</h3>
+        <p class="i-body">I retired the 200-task launch playbook and replaced it with one Feature Enablement Deck that Sales and CS get on launch day.</p>
+        <ul class="f-points">
+          <li>One deck, every feature, newest on top</li>
+          <li>Product Alignment is now the live enablement forum</li>
+          <li>Marketing content and enablement run as separate work streams</li>
+        </ul>
+        <div class="i-proof">Enablement live with Sales and CS from launch day. Recent launches delivered a 2.5x lift in battlecard adoption and 5x rep adoption of new content.</div>
+        </div>
+        <div class="collapse" aria-label="Animated diagram: the legacy launch playbook of about 200 tasks collapsing into one Feature Enablement Deck">
+          <div class="collapse-head">
+            <div class="collapse-state">
+              <div class="s-before"><span class="lbl">Before</span><span class="txt">Legacy playbook. About 200 tasks per launch.</span></div>
+              <div class="s-after"><span class="lbl">After</span><span class="txt">One shared deck, live on launch day.</span></div>
+            </div>
+            <div class="collapse-num" data-count="200">200</div>
+          </div>
+          <div class="collapse-stage">
+            <div class="task-grid" aria-hidden="true"></div>
+            <div class="deck" aria-hidden="true">
+              <div class="sheet b1"></div><div class="sheet b2"></div>
+              <div class="sheet top"><b>Feature Enablement Deck</b><u></u><u></u><em>Sales + CS</em></div>
+            </div>
+          </div>
+          <div class="collapse-legend" aria-hidden="true"><span class="l-lit">About 50 completed</span><span>Left undone</span></div>
+        </div>
+        </div>
+      </div>
+
+      <div class="initiative-card wide" data-reveal>
+        <div class="wide-split">
+          <div class="mosaic">
+            <div class="tile t-main"><video data-loop muted loop playsinline preload="metadata" src="media/shan-main.mp4"></video><span class="tile-tag">Shan from Crayon</span></div>
+            <div class="tile t-tall"><video data-loop muted loop playsinline preload="metadata" src="media/shan-vertical.mp4"></video></div>
+            <div class="tile t-face"><video data-loop muted loop playsinline preload="metadata" src="media/shan-a.mp4"></video></div>
+            <div class="tile t-face"><video data-loop muted loop playsinline preload="metadata" src="media/shan-b.mp4"></video></div>
+            <div class="tile t-face"><video data-loop muted loop playsinline preload="metadata" src="media/shan-c.mp4"></video></div>
+            <div class="tile t-face"><video data-loop muted loop playsinline preload="metadata" src="media/shan-d.mp4"></video></div>
+          </div>
+          <div class="w-text">
+            <span class="i-eyebrow">Video + Customer Marketing</span>
+            <h3>Shan from Crayon, the video franchise behind every launch</h3>
+            <p class="i-body">Shan from Crayon is the video series I write, shoot, and edit. Customers watch it to learn what&rsquo;s new. Prospects see it in launch emails, on LinkedIn, and in webinar promos.</p>
+            <ul class="franchise">
+              <li><b>Shan from Crayon</b><span>Feature and launch videos for customers and prospects</span></li>
+              <li><b>Monthly Product Recap</b><span>Everything that shipped, on camera</span></li>
+              <li><b>Women in CI</b><span>Customer series on the women leading CI programs</span></li>
+              <li><b>Crayon Council</b><span>Customer advisory board and speaker series</span></li>
+              <li><b>Crayon Wrapped</b><span>Year-end recap of each customer&rsquo;s program</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="initiative-card" data-reveal>
+        <div class="hover-video" tabindex="0" aria-label="Monthly product recap video. Hover or tap to play.">
+          <video muted loop playsinline preload="metadata" poster="media/launch-recap-poster.jpg" src="media/launch-recap.mp4"></video>
+          <span class="hv-cue"><span class="play"></span>Hover to play</span>
+          <span class="hv-progress"></span>
+        </div>
+        <span class="i-eyebrow">Product Launches</span>
+        <h3>Launched everything Crayon shipped for 26 months</h3>
+        <p class="i-body">Every feature and integration Crayon has released in the last 26 months went to market through me. That is 20+ launches, including Refresh (agentic battlecard updates), Deal Battlecards (in flight), the Read Insights API (platform launch), Field Agent (Slack field intel capture), Expert Interviews, Sparks Live Tiles, Automated Battlecards, and Crayon Answers. Each shipped with full enablement and lead gen on launch day.</p>
+        <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Refresh</span><span>Deal Battlecards</span><span>Read Insights API</span><span>Field Agent</span><span>Expert Interviews</span><span>Sparks Live Tiles</span><span>Agentic Sparks</span></div></div>
+        <div class="ticker rev" aria-hidden="true"><div class="ticker-track"><span>Automated Battlecards</span><span>Crayon Answers</span><span>Pipeline Agent</span><span>SharePoint</span><span>Salesforce</span><span>Teams</span><span>Google Drive</span></div></div>
+        <div class="i-proof">Refresh launch: seven coordinated assets live on day one, with Sales and CS enabled the same day.</div>
+      </div>
+
+      <div class="initiative-card" data-reveal>
+        <span class="i-eyebrow">Category Positioning</span>
+        <h3>Shape Crayon&rsquo;s industry voice</h3>
+        <p class="i-body">Own Crayon&rsquo;s State of CI, the industry&rsquo;s most-cited CI benchmark. Launched and run the Build-vs-Buy content franchise, positioning Crayon against the DIY/AI competitive threat on the thesis that you can build the agent, but you can&rsquo;t build the data layer. I also track how ChatGPT, Gemini, and Perplexity answer buyer questions about the category, using HubSpot&rsquo;s AEO tools.</p>
+        <div class="soci" aria-hidden="true">
+          <div class="soci-stats">
+            <div><b>~$<span data-count="2">2</span>M</b>New ARR across editions</div>
+            <div><b><span data-count="50">50</span>+</b>New customers</div>
+            <div><b><span data-count="350">350</span></b>Practitioners surveyed</div>
+          </div>
+          <div class="dot-grid" data-dots="350" data-on="350" data-step="4" style="--cols:50"></div>
+          <div class="soci-cap">State of CI 2026. One dot per practitioner.</div>
+        </div>
+        <div class="aeo" data-reveal aria-label="Share of voice in AI answers: Crayon 38 percent, nearest competitor 26 percent, next competitor 17 percent">
+          <div class="aeo-head"><span>Share of voice in AI answers</span><span>Nov 2026</span></div>
+          <div class="aeo-row win"><span>Crayon</span><span class="track"><i style="--w:100%"></i></span><b><span data-count="38">38</span>%</b></div>
+          <div class="aeo-row"><span>Nearest competitor</span><span class="track"><i style="--w:67%"></i></span><b>26%</b></div>
+          <div class="aeo-row"><span>Next competitor</span><span class="track"><i style="--w:43%"></i></span><b>17%</b></div>
+          <div class="aeo-foot"><span><b>48</b> buyer prompts tracked</span><span><b>68</b> visibility score, up 5.7 in a month</span><span><b>#1</b> most-cited domain</span></div>
+        </div>
+        <div class="i-proof">State of CI: ~$2M in attributable new ARR across editions. In AI answers, Crayon holds the largest share of voice of any vendor tracked.</div>
+      </div>
+
+      <div class="initiative-card wide" data-reveal>
+        <div class="wide-split rev">
+          <div class="w-text">
+            <span class="i-eyebrow">Technical Product</span>
+            <h3>Built Crayon&rsquo;s Claude-native marketing stack</h3>
+            <p class="i-body">Ten Claude agents shipped in 2026 for Marketing, Sales, and CS. They watch Salesforce for competitive deals, answer questions in Slack, run my daily board, and interview me until a launch story holds up. I also led Crayon&rsquo;s company-wide migration from ChatGPT to Claude.</p>
+            <div class="agent-count" aria-hidden="true"><b><span data-count="10" data-dur="900">10</span></b><span>agents shipped in 2026,<br>built by one marketer</span></div>
+            <div class="i-proof">Matchmaker demoed live at Crayon + Claude, October 2026.</div>
+          </div>
+          <div class="agents">
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">1</span><span class="agent-name">Competitive Matchmaker</span><span class="agent-when">Oct 2026</span></span><span class="agent-desc"><span>Watches Salesforce for competitive deals at the evaluation stage, picks the right customer references, and drafts the request in Slack for the rep and CS.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">2</span><span class="agent-name">Marketing Command Board</span><span class="agent-when">Oct 2026</span></span><span class="agent-desc"><span>A daily board that pulls campaign results from HubSpot and tracks every quarterly goal in one place.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">3</span><span class="agent-name">Marketing Bot</span><span class="agent-when">Nov 2026</span></span><span class="agent-desc"><span>A Slack agent. Ask whether a contact is on the email list and it checks HubSpot and drafts the answer.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">4</span><span class="agent-name">Core Message Interviewer</span><span class="agent-when">Oct 2026</span></span><span class="agent-desc"><span>Researches calls, Slack, and competitors, then interviews me until a launch story holds up.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">5</span><span class="agent-name">Crayon Wrapped</span><span class="agent-when">Nov 2026</span></span><span class="agent-desc"><span>Builds a personalized year-end recap of each customer&rsquo;s program.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">6</span><span class="agent-name">Build-vs-Buy Calculator</span><span class="agent-when">Aug 2026</span></span><span class="agent-desc"><span>Loads a customer&rsquo;s contract and competitors, then estimates revenue risk for CSMs.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">7</span><span class="agent-name">State of CI maturity grader</span><span class="agent-when">Apr 2026</span></span><span class="agent-desc"><span>Built with Claude Code, with a gated form workflow wired into HubSpot.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">8</span><span class="agent-name">Ask Crayon</span><span class="agent-when">Apr 2026</span></span><span class="agent-desc"><span>Internal knowledge agent over Crayon and Zendesk content.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">9</span><span class="agent-name">Weekly Marketing Planner</span><span class="agent-when">Mar 2026</span></span><span class="agent-desc"><span>Plans the week from ClickUp, Slack, and Drive.</span></span></button>
+            <button type="button" class="agent"><span class="agent-top"><span class="agent-n">10</span><span class="agent-name">Launch Playbook Builder</span><span class="agent-when">Mar 2026</span></span><span class="agent-desc"><span>Runs the launch process and writes straight to Google Docs.</span></span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WEBINARS -->
+<section class="section webinars" id="webinars">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-l">Webinars I&rsquo;ve run</h2>
+      <span class="serif-eyebrow">Coordination, promo, slides, hosting</span>
+    </div>
+    <p class="web-note" data-reveal><b>Thirteen webinars since 2025. These six mattered most.</b> I booked the panels, wrote the promo, built the slides, and hosted.</p>
+    <div class="web-grid" data-stagger="110">
+      <figure class="web-card" data-reveal>
+        <div class="web-vid"><video data-seq muted loop playsinline preload="metadata" src="media/web-claude.mp4"></video></div>
+        <figcaption><span class="web-when">Oct 28th, 2026</span><span class="web-title">Building Competitive Intelligence Apps with Crayon and Claude</span></figcaption>
+      </figure>
+      <figure class="web-card" data-reveal>
+        <div class="web-vid"><video data-seq muted loop playsinline preload="metadata" src="media/web-agentic.mp4"></video></div>
+        <figcaption><span class="web-when">Nov 18th, 2026</span><span class="web-title">Agentic AI in Go-to-Market: What Works vs. What&rsquo;s Hype</span></figcaption>
+      </figure>
+      <figure class="web-card" data-reveal>
+        <div class="web-vid"><video data-seq muted loop playsinline preload="metadata" src="media/web-soci.mp4"></video></div>
+        <figcaption><span class="web-when">Aug 5th, 2026</span><span class="web-title">The 2026 State of Competitive Intelligence, Live</span></figcaption>
+      </figure>
+      <figure class="web-card" data-reveal>
+        <div class="web-vid web-text"><b>136</b><span>joined live, the biggest live audience of any webinar I&rsquo;ve built</span></div>
+        <figcaption><span class="web-when">Sep 24th, 2025</span><span class="web-title">The 2025 State of Competitive Intelligence</span></figcaption>
+      </figure>
+      <figure class="web-card" data-reveal>
+        <div class="web-vid"><video data-seq muted loop playsinline preload="metadata" src="media/web-gold.mp4"></video></div>
+        <figcaption><span class="web-when">Jun 4th, 2026</span><span class="web-title">Where&rsquo;s the Competitive Gold: Finding the Intel Already Hiding in Your Org</span></figcaption>
+      </figure>
+      <figure class="web-card" data-reveal>
+        <div class="web-vid"><video data-seq muted loop playsinline preload="metadata" src="media/web-btc.mp4"></video></div>
+        <figcaption><span class="web-when">2025</span><span class="web-title">Behind the Curtain: How Crayon Uses AI to Build Better Tools for GTM Teams</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="recs-section" id="recommendations">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-l">What people say</h2>
+      <span class="serif-eyebrow">Customer, peer, and public</span>
+    </div>
+
+    <div class="recs-grid" data-stagger="150">
+
+      <div class="rec-card" data-reveal>
+        <p class="rec-quote">&ldquo;A lot of the stuff she sends out gives me product marketer envy. She&rsquo;s very good.&rdquo;</p>
+        <div class="rec-attr">
+          <strong>Raj Bagri</strong>
+          Product Marketing, Aptitude Software<br>
+          Crayon customer, on Shannon&rsquo;s Refresh launch content &middot; November 2026
+        </div>
+      </div>
+
+      <div class="rec-card" data-reveal>
+        <p class="rec-quote">&ldquo;Thanks to Jon White, Catherine Sorensen, and Shannon De Marco who demoed their own builds with me last week.&rdquo;</p>
+        <div class="rec-attr">
+          <img src="images/joe-stych.jpeg" class="rec-avatar" alt="Joe Stych">
+          <div class="rec-attr-text">
+            <strong>Joe Stych</strong>
+            Senior Lead, Agentic GTM at Zapier<br>
+            Public LinkedIn &middot; October 2026 &middot; cohorted alongside a CPO and a Staff PMM
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card" data-reveal>
+        <p class="rec-quote">&ldquo;I always feel like they could be way longer.&rdquo;</p>
+        <div class="rec-attr">
+          <strong>Tali Soroker</strong>
+          Contentful<br>
+          Crayon customer, on Shannon&rsquo;s webinar franchise &middot; August 2026
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-l">About</h2>
+      <span class="serif-eyebrow">A career in three chapters</span>
+    </div>
+    <div class="about-top" data-reveal>
+      <div>
+        <span class="sans-eyebrow">Currently</span>
+        <p class="display display-s" style="margin-top: 12px;">Senior Product Marketing at Crayon, the competitive intelligence platform. Reporting directly to the CEO.</p>
+      </div>
+      <p class="about-through-line">The through line is translating expert product into something the person using it can actually work with. The same muscle that teaches a bartender how to describe a new beer writes a battlecard a rep will open mid-deal.</p>
+    </div>
+    <div class="about-chapters ch" data-active="2">
+      <div class="ch-rail" role="tablist" data-reveal>
+        <span class="ch-line" aria-hidden="true"><i></i></span>
+        <button type="button" class="ch-tab" role="tab" data-i="0"><span class="ch-dot" aria-hidden="true"></span><span class="ch-n">Chapter 01</span><span class="ch-t">Founder, Field Marketing</span><span class="ch-co">Top Hat Provisions</span></button>
+        <button type="button" class="ch-tab" role="tab" data-i="1"><span class="ch-dot" aria-hidden="true"></span><span class="ch-n">Chapter 02</span><span class="ch-t">Enablement Through Hypergrowth</span><span class="ch-co">GoFundMe &middot; ClickUp</span></button>
+        <button type="button" class="ch-tab" role="tab" data-i="2"><span class="ch-dot" aria-hidden="true"></span><span class="ch-n">Chapter 03</span><span class="ch-t">Enablement to Product Marketing</span><span class="ch-co">Crayon</span></button>
+      </div>
+      <div class="ch-panels">
+        <div class="ch-panel" role="tabpanel" data-i="0">
+          <p class="chapter-body">Co-founded Top Hat Provisions, a ginger beer company, and built it on the road. Ran field sales and distributor relationships across the country, broke into territories as one of the first women in craft beer sales in San Diego, and built the on-premise training program that taught hundreds of bartenders how to sell an unfamiliar category to skeptical buyers. Learned how to make a new product feel inevitable, the exact muscle that later became product marketing.</p>
+          <div class="chapter-stats" data-stagger="110">
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">Co-founder</span>
+              <span class="cs-desc">Of Top Hat Provisions, a ginger beer company built from scratch</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">3 years</span>
+              <span class="cs-desc">On the road running sales, distribution, and training</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">Hundreds</span>
+              <span class="cs-desc">Of bartenders trained on a new category, nationwide</span>
+            </div>
+          </div>
+        </div>
+        <div class="ch-panel" role="tabpanel" data-i="1">
+          <p class="chapter-body">At GoFundMe, built scalable internal onboarding for a high-traffic consumer platform and ran monthly cross-office programs connecting teams in San Diego and Dublin. At ClickUp through its unicorn growth phase, translated 95+ product launches, releases, and cross-functional initiatives into rep-ready enablement across live, hybrid, async, and video formats. Designed the 8-week post-onboarding curriculum that still anchors new-hire ramp. The two roles taught me how to build durable customer-facing systems at pace and ambiguity.</p>
+          <div class="chapter-stats" data-stagger="110">
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number"><span data-count="95">95</span>+</span>
+              <span class="cs-desc">Product launches translated into enablement at ClickUp</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number"><span data-count="35">35</span>%</span>
+              <span class="cs-desc">Lift in new-rep productivity in one quarter</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number"><span data-count="28">28</span>%</span>
+              <span class="cs-desc">Lift in new-hire product confidence from my curriculum</span>
+            </div>
+          </div>
+        </div>
+        <div class="ch-panel" role="tabpanel" data-i="2">
+          <p class="chapter-body">Four years at Crayon, joined as Customer Enablement Manager and promoted to Product Marketing Manager reporting directly to the CEO. Built the customer experience function from zero (Customer Onboarding, Customer Academy, Crayon Council, internal enablement cadence). Now own positioning, product launches, customer marketing, the annual State of CI report, and the AI-native marketing stack the GTM org runs on.</p>
+          <div class="chapter-stats" data-stagger="110">
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">4 years</span>
+              <span class="cs-desc">From Customer Enablement Manager to Product Marketing Manager</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">26 months</span>
+              <span class="cs-desc">Every Crayon feature and integration launch went to market through me</span>
+            </div>
+            <div class="chapter-stat" data-reveal>
+              <span class="cs-number">CEO Direct</span>
+              <span class="cs-desc">Reports directly to the CEO as Crayon&rsquo;s marketing leader</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-inner" data-reveal>
+      <h2 class="display display-l">Let&rsquo;s talk.</h2>
+      <p>Open to senior and lead PMM conversations, CI program leadership roles, and AI-native marketing operating model work.</p>
+      <a href="mailto:shannon.demarco@crayon.co" class="btn btn-outline">Email me <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Shannon De Marco</span>
+      <span class="footer-meta">San Diego, CA &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+
+</body>
+</html>
