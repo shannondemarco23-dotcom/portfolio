@@ -24,7 +24,8 @@
     var from = parseFloat(el.dataset.from || 0);
     var dec = +(el.dataset.decimals || 0);
     var fmt = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
-    if (reduce) { el.textContent = fmt(to); return; }
+    /* numbers appear at their final value; only the playbook diagram counts */
+    if (reduce || !el.classList.contains('collapse-num')) { el.textContent = fmt(to); return; }
     var dur = +(el.dataset.dur || 1400), t0 = null;
     function tick(t) {
       if (!t0) t0 = t;
